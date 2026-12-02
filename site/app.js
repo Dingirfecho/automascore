@@ -170,7 +170,13 @@ const BRAND_TXT = {
           note2: "AutomaScore é uma ferramenta da bci consulting. Os exemplos vêm do catálogo de soluções da AI-Q." }
   }
 };
-if (BRAND_TXT[BRAND]) for (const l in BRAND_TXT[BRAND]) Object.assign(I18N[l], BRAND_TXT[BRAND][l]);
+BRAND_TXT.aiqsap = {
+  es: { title: "AutomaScore · SAP", hero: "Contanos con tus palabras qué proceso te hace perder tiempo y qué SAP tenés. Te decimos qué tan automatizable es y qué soluciones parecidas ya están funcionando." },
+  en: { title: "AutomaScore · SAP", hero: "Tell us in your own words which process wastes your time and which SAP you run. We'll tell you how automatable it is and which similar solutions are already running." },
+  pt: { title: "AutomaScore · SAP", hero: "Conte com as suas palavras qual processo faz você perder tempo e qual SAP você usa. Dizemos o quão automatizável ele é e quais soluções parecidas já estão funcionando." }
+};
+const SKIN = (SAPMODE && BRAND === "aiq") ? "aiqsap" : BRAND;
+if (BRAND_TXT[SKIN]) for (const l in BRAND_TXT[SKIN]) Object.assign(I18N[l], BRAND_TXT[SKIN][l]);
 
 const SAP_VER = [
   {k:"s4pub",  es:"S/4HANA Cloud Public Edition", en:"S/4HANA Cloud Public Edition", pt:"S/4HANA Cloud Public Edition", re:/public\s*edition|cloud\s*public|s\s*\/?\s*4\s*hana.{0,25}public|grow\s*with\s*sap/i},
