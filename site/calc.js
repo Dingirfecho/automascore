@@ -6,7 +6,7 @@
   const LOC = {es: "es-AR", en: "en-US", pt: "pt-BR"};
   const TX = {
     es: {
-      title: "Costo de un agente de IA", opt: "referencia del taller",
+      title: "Costo de un agente de IA", opt: "referencia",
       hint: "¿Cuánto cuesta ejecutar un agente sobre SAP? Compará tres caminos con las cifras que salieron del taller para partners. Cambiá los supuestos y mirá cómo se mueve el costo mensual.",
       g_vol: "Volumen", g_joule: "Agente en Joule (AIU)", g_gem: "Gemini (tokens)", g_n8n: "n8n y arquitectura híbrida",
       orders_day: "Órdenes por día", days: "Días por mes", simple: "Acciones simples por orden", complex: "Acciones complejas por orden",
@@ -36,7 +36,7 @@
       ]
     },
     en: {
-      title: "What an AI agent costs", opt: "workshop reference",
+      title: "What an AI agent costs", opt: "reference",
       hint: "How much does it cost to run an agent on SAP? Compare three paths using the figures from the partner workshop. Change the assumptions and watch the monthly cost move.",
       g_vol: "Volume", g_joule: "Joule agent (AIU)", g_gem: "Gemini (tokens)", g_n8n: "n8n and hybrid architecture",
       orders_day: "Orders per day", days: "Days per month", simple: "Simple actions per order", complex: "Complex actions per order",
@@ -66,7 +66,7 @@
       ]
     },
     pt: {
-      title: "Quanto custa um agente de IA", opt: "referência do workshop",
+      title: "Quanto custa um agente de IA", opt: "referência",
       hint: "Quanto custa executar um agente sobre o SAP? Compare três caminhos com os números que saíram do workshop para parceiros. Mude os pressupostos e veja o custo mensal se mexer.",
       g_vol: "Volume", g_joule: "Agente no Joule (AIU)", g_gem: "Gemini (tokens)", g_n8n: "n8n e arquitetura híbrida",
       orders_day: "Pedidos por dia", days: "Dias por mês", simple: "Ações simples por pedido", complex: "Ações complexas por pedido",
