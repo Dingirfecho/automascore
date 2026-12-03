@@ -97,6 +97,24 @@
   .check input:focus-visible+span{outline:2px solid var(--aq-accent);outline-offset:2px}
   .check input:checked+span{border-color:var(--aq-accent);box-shadow:inset 0 0 0 1px var(--aq-accent)}
   .check input:checked+span::before{background:var(--aq-accent);border-color:var(--aq-accent)}
+  /* Calculadora de costos */
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cfield{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--aq-ink3)}
+  .cfield .input,.cfield .select{font-size:13px;padding:9px 10px;text-transform:none;letter-spacing:0}
+  .cfield .input:disabled{opacity:.5}
+  .chint{font-size:11px;color:var(--aq-ink3);margin:8px 0 0}
+  .ccheck{display:flex;gap:8px;align-items:center;font-size:12px;margin-top:12px;cursor:pointer}
+  .crow{margin-top:18px}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .rcard{border:2px solid var(--aq-ink);padding:14px}
+  .rname{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--aq-ink3)}
+  .rval{font-family:var(--aq-font-display);font-size:34px;letter-spacing:-.04em;font-weight:500;margin:6px 0 8px}
+  .rval small{font-family:var(--aq-font-mono);font-size:10px;letter-spacing:.06em;color:var(--aq-ink3);text-transform:uppercase}
+  .rbar{height:8px;border:1.5px solid var(--aq-ink)}.rbar i{display:block;height:100%;background:var(--aq-accent)}
+  .rdesc{font-size:12px;color:var(--aq-ink2);margin-top:10px;min-height:3.2em}
+  .rmul{font-size:12px;margin-top:6px}.rmul b{color:var(--aq-accent)}
+  .cdet{margin-top:16px;font-size:12px}.cdet summary{cursor:pointer;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+  .cdet ul{margin:10px 0 0}.cdet li{margin-bottom:6px}
   .site-nav{display:flex;align-items:center;gap:14px}
   .lang-switch-group{display:inline-flex;align-items:center;border:var(--aq-border-thin)}
   .lang-switch-opt{font-family:var(--aq-font-mono);font-size:var(--aq-fs-meta);text-transform:uppercase;letter-spacing:var(--aq-track-kicker);padding:6px 8px;background:var(--aq-paper);color:var(--aq-ink);cursor:pointer;border:0;border-right:var(--aq-border-thin);transition:all var(--aq-t-fast)}
@@ -197,6 +215,11 @@
   <div id="out" aria-live="polite"></div>
   <div id="think" aria-live="polite"></div>
 
+  <section class="panel" id="calc">
+    <div class="panel-header"><span></span><span class="count"></span></div>
+    <div class="panel-body"></div>
+  </section>
+
   <p class="note" data-i18n="note1"></p>
   <p class="note" data-i18n="note2"></p>
 
@@ -208,5 +231,6 @@
 
 <script>window.AS_CFG = {brand: "aiq", sap: true};</script>
 <script src="/app.js"></script>
+<script src="/calc.js"></script>
 </body>
 </html>
