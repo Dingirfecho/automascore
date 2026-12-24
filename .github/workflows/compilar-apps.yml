@@ -52,6 +52,7 @@ jobs:
         run: |
           xcodebuild build -project apps/ios/App/App.xcodeproj -scheme App -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO
+          test -f "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app/PrivacyInfo.xcprivacy"
       - name: Abrir la app en el simulador
         run: |
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')))")
