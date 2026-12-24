@@ -15,10 +15,11 @@
   }
   addEventListener("hashchange", ver);
 
-  // Con el teclado abierto la barra de pestañas taparía el texto
-  const escribe = e => document.body.classList.toggle("escribiendo", e.type === "focusin" && e.target.matches("textarea"));
-  addEventListener("focusin", escribe);
-  addEventListener("focusout", escribe);
+  // Con el teclado abierto la barra de pestañas taparía el texto. Al salir del campo vuelve con
+  // demora: si reapareciera en el acto, taparía el botón que la persona está tocando.
+  let vuelve;
+  addEventListener("focusin", e => { if (e.target.matches("textarea")) { clearTimeout(vuelve); document.body.classList.add("escribiendo"); } });
+  addEventListener("focusout", () => { clearTimeout(vuelve); vuelve = setTimeout(() => document.body.classList.remove("escribiendo"), 400); });
 
   // ---- Diálogo de confirmación ----
   function preguntar(titulo, texto, si, no) {

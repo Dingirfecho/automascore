@@ -522,13 +522,13 @@ function render(d) {
       <div class="score"><b>${d.puntaje}<small>/100</small></b><span class="lvl">${esc(t("niv_" + d.nivel) || d.nivel)}</span></div>
       <div class="meter"><i style="width:${d.puntaje}%"></i></div>
       <p class="res" style="color:var(--aq-ink)">${esc(d.resumen)}</p>
+      <div class="cta"><a class="btn accent btn-lg" id="wares" href="${esc(waHref(d))}" target="_blank" rel="noopener">${esc(t("wa_send"))} →</a></div>
     </div></section>
   <section class="panel"><div class="panel-header"><span>${esc(t("detail"))}</span></div><div class="panel-body">${crit}</div></section>
   <section class="panel"><div class="panel-header"><span>${esc(t("have"))}</span></div><div class="panel-body">${matches || "<p style='margin:0'>" + esc(t("nomatch")) + "</p>"}</div></section>
   <section class="panel"><div class="panel-header"><span>${esc(t("how"))}</span></div><div class="panel-body"><p style="margin:0">${esc(d.como_se_automatizaria)}</p></div></section>
   ${val ? `<section class="panel"><div class="panel-header"><span>${esc(t("validate"))}</span></div><div class="panel-body"><ul>${val}</ul></div></section>` : ""}
   <div class="cta"><a class="btn accent btn-lg" href="${ctaHref()}" target="_blank" rel="noopener">${esc(t("cta1"))}</a>
-  <a class="btn btn-lg" id="wares" href="${esc(waHref(d))}" target="_blank" rel="noopener">${esc(t("wa_send"))}</a>
   <a class="btn btn-lg" href="mailto:${ctaMail()}?subject=${encodeURIComponent(t("mailsub"))}">${esc(t("cta2"))}</a>${CFG.app ? `<button class="btn btn-lg" type="button" id="compartir">${esc(t("app_share"))}</button>` : ""}</div>
   <div style="height:var(--aq-space-6)"></div>`;
 }
