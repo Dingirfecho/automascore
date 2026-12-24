@@ -1,11 +1,13 @@
 // Carga en App Store Connect los textos, la categoría, las capturas, el precio (gratis), los países
-// (todos menos China) y el último build. No envía nada a revisión ni completa declaraciones.
+// (todos menos China y la Unión Europea) y el último build. No envía nada a revisión ni completa declaraciones.
 // Se puede correr otra vez: actualiza los textos y reemplaza las capturas.
 // Lo corre el workflow "Cargar ficha de Apple", con las claves del repositorio.
 import { createHash, createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const { P8, KEY_ID, ISSUER_ID, APP_ID } = process.env;
+// Países donde no sale por ahora: China, y la Unión Europea hasta decidir la declaración de comerciante.
+const SIN = 'CHN AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'.split(' ');
 const here = new URL('.', import.meta.url);
 const texts = JSON.parse(readFileSync(new URL('fichas.json', here)));
 const version = JSON.parse(readFileSync(new URL('../package.json', here))).version;
@@ -87,10 +89,10 @@ await step('Países', async () => {
   const all = await api('GET', '/v1/territories?limit=200'); // Apple los pide todos, también el que queda afuera
   const ids = all.map((t) => `\${${t.id}}`);
   await api('POST', '/v2/appAvailabilities', {
-    type: 'appAvailabilities', attributes: { availableInNewTerritories: true },
+    type: 'appAvailabilities', attributes: { availableInNewTerritories: false },
     relationships: { app: link('apps', app.id), territoryAvailabilities: { data: ids.map((id) => ({ type: 'territoryAvailabilities', id })) } },
-  }, all.map((t, i) => ({ type: 'territoryAvailabilities', id: ids[i], attributes: { available: t.id !== 'CHN' }, relationships: { territory: link('territories', t.id) } })));
-  return `${all.length - 1}, sin China`;
+  }, all.map((t, i) => ({ type: 'territoryAvailabilities', id: ids[i], attributes: { available: !SIN.includes(t.id) }, relationships: { territory: link('territories', t.id) } })));
+  return `${all.length - SIN.length} de ${all.length}, sin China ni la Unión Europea`;
 });
 
 await step('Notas para la revisión', async () => {
