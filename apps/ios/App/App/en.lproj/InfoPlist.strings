@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "AutomaScore uses the microphone so you can dictate your process instead of typing it.";
+"NSSpeechRecognitionUsageDescription" = "AutomaScore turns what you say into text so you can review it before scoring.";

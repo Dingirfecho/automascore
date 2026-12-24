@@ -1,0 +1,11 @@
+{
+  "appId": "com.automascore.app",
+  "appName": "AutomaScore",
+  "webDir": "www",
+  "ios": { "path": "../ios", "contentInset": "never", "backgroundColor": "#F2EFE6" },
+  "android": { "path": "../android", "backgroundColor": "#F2EFE6" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#F2EFE6", "showSpinner": false },
+    "SystemBars": { "style": "LIGHT" }
+  }
+}

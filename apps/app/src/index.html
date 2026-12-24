@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutomaScore</title>
+<link rel="stylesheet" href="fuentes.css">
+<link rel="stylesheet" href="blueprint.css">
+<link rel="stylesheet" href="web.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <span class="brand">
+      <svg class="brand-mark" viewBox="0 0 80 80" aria-hidden="true">
+        <rect x="2" y="2" width="76" height="76" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+        <line x1="2" y1="40" x2="78" y2="40" stroke="#0A0A0A" stroke-width="1"/>
+        <line x1="40" y1="2" x2="40" y2="78" stroke="#0A0A0A" stroke-width="1"/>
+        <circle cx="40" cy="40" r="18" fill="none" stroke="#FF3D00" stroke-width="2"/>
+        <circle cx="40" cy="40" r="4" fill="#FF3D00"/>
+      </svg>
+      <span class="brand-wordmark">AutomaScore<span class="slash">/</span></span>
+    </span>
+    <select id="idioma" class="select" data-i18n-aria="lang_label">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+      <option value="pt">Português</option>
+      <option value="fr">Français</option>
+      <option value="el">Ελληνικά</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+</header>
+
+<main class="wrap" data-vista="evaluar">
+  <section class="hero">
+    <h1 class="display" data-i18n="h1"></h1>
+    <p data-i18n="hero"></p>
+    <div class="badges"><span class="label-tag accent" data-i18n="free"></span><span class="label-tag" data-i18n="nodata"></span></div>
+  </section>
+
+  <section class="panel" id="p1">
+    <div class="panel-header"><span><span class="accent">01</span> / <span data-i18n="p1"></span></span><span class="count" id="c">0 / 2000</span></div>
+    <div class="panel-body">
+      <textarea id="t" class="textarea" maxlength="2000" data-i18n-ph="ph"></textarea>
+      <div class="row">
+        <div class="btns">
+          <select id="lang" class="select" hidden data-i18n-aria="dict_lang">
+            <option value="es-AR" selected>ES</option>
+            <option value="en-US">EN</option>
+            <option value="pt-BR">PT</option>
+            <option value="fr-FR">FR</option>
+            <option value="el-GR">EL</option>
+            <option value="hi-IN">HI</option>
+          </select>
+          <button id="mic" class="btn mic" type="button" hidden aria-pressed="false">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8"/><path d="M3 7.5a5 5 0 0010 0M8 12.5v2"/></svg>
+            <span class="dot"></span><span class="lbl"></span>
+          </button>
+        </div>
+      </div>
+      <p id="micmsg" aria-live="polite"></p>
+      <div class="chips">
+        <span class="kicker" data-i18n="try"></span>
+        <button class="chip" type="button" data-ex="1"><span class="chip-dot"></span><span class="lbl"></span></button>
+        <button class="chip" type="button" data-ex="2"><span class="chip-dot"></span><span class="lbl"></span></button>
+        <button class="chip" type="button" data-ex="3"><span class="chip-dot"></span><span class="lbl"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <details class="panel" id="sapbox">
+    <summary class="panel-header"><span><span class="accent">02</span> / <span data-i18n="sap_toggle"></span></span><span class="count" data-i18n="sap_opt"></span></summary>
+    <div class="panel-body">
+      <p class="sap-hint" data-i18n="sap_hint"></p>
+      <p class="sap-label" data-i18n="sap_ver"></p>
+      <div class="checks" id="sapver"></div>
+      <p class="sap-label mt" data-i18n="sap_mod"></p>
+      <div class="checks" id="sapmods"></div>
+      <textarea id="sapfree" class="textarea" maxlength="400" data-i18n-ph="sap_free_ph"></textarea>
+      <div class="row">
+        <button id="sapmic" class="btn mic" type="button" hidden aria-pressed="false">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8"/><path d="M3 7.5a5 5 0 0010 0M8 12.5v2"/></svg>
+          <span class="dot"></span><span class="lbl"></span>
+        </button>
+      </div>
+      <p id="sapmsg" aria-live="polite"></p>
+      <p id="sapparsed" aria-live="polite"></p>
+    </div>
+  </details>
+
+  <button id="go" class="btn primary btn-lg" type="button" data-i18n="go"></button>
+
+  <div id="out" aria-live="polite"></div>
+  <div id="think" aria-live="polite"></div>
+  <p class="note" data-i18n="note1"></p>
+</main>
+
+<main class="wrap" data-vista="historial" hidden>
+  <h1 class="display titulo" data-i18n="hist_title"></h1>
+  <p class="note" data-i18n="hist_note"></p>
+  <div id="lista"></div>
+  <button id="borrartodo" class="btn" type="button" data-i18n="hist_clear" hidden></button>
+</main>
+
+<main class="wrap" data-vista="info" hidden>
+  <h1 class="display titulo">AutomaScore</h1>
+  <p class="res" data-i18n="info_what"></p>
+  <p class="res" data-i18n="note2"></p>
+  <div class="cta">
+    <a class="btn accent" id="navcta" href="https://calendly.com/dingirfecho/ai-strategy-discovery-call" target="_blank" rel="noopener" data-i18n="nav_cta"></a>
+    <a class="btn" href="https://automascore.com/privacy/" target="_blank" rel="noopener" data-i18n="info_privacy"></a>
+    <button class="btn" id="retirar" type="button" data-i18n="info_revoke" hidden></button>
+  </div>
+  <p id="retirado" class="note" aria-live="polite"></p>
+  <p class="note" data-i18n="note1"></p>
+  <p class="note">© AI-Q Consultores SAS · v<span id="version"></span></p>
+</main>
+
+<nav class="tabs">
+  <a href="#evaluar" data-i18n="tab_eval"></a>
+  <a href="#historial" data-i18n="tab_hist"></a>
+  <a href="#info" data-i18n="tab_info"></a>
+</nav>
+
+<dialog id="dialogo" aria-labelledby="dlg-t">
+  <h2 class="display" id="dlg-t"></h2>
+  <p id="dlg-p"></p>
+  <div class="cta"><button class="btn primary" id="dlg-si" type="button"></button><button class="btn" id="dlg-no" type="button"></button></div>
+</dialog>
+
+<script src="nativo.js"></script>
+<script src="textos.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="pantallas.js"></script>
+</body>
+</html>

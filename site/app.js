@@ -175,7 +175,7 @@ BRAND_TXT.aiqsap = {
   en: { title: "AutomaScore · SAP", hero: "Tell us in your own words which process wastes your time and which SAP you run. We'll tell you how automatable it is and which similar solutions are already running." },
   pt: { title: "AutomaScore · SAP", hero: "Conte com as suas palavras qual processo faz você perder tempo e qual SAP você usa. Dizemos o quão automatizável ele é e quais soluções parecidas já estão funcionando." }
 };
-const SKIN = (SAPMODE && BRAND === "aiq") ? "aiqsap" : BRAND;
+const SKIN = CFG.app ? "app" : (SAPMODE && BRAND === "aiq") ? "aiqsap" : BRAND;
 if (BRAND_TXT[SKIN]) for (const l in BRAND_TXT[SKIN]) Object.assign(I18N[l], BRAND_TXT[SKIN][l]);
 
 const SAP_VER = [
@@ -221,9 +221,22 @@ const SAP_MOD = [
 ];
 const selVer = new Set(), selMod = new Set();
 
+// ---------- Idiomas y textos extra (los agrega la app: apps/app/src/textos.js) ----------
+const EXTRA = window.AS_EXTRA || {};
+for (const l in EXTRA.i18n || {}) I18N[l] = Object.assign(I18N[l] || {}, EXTRA.i18n[l]);
+for (const id in EXTRA.nm || {}) Object.assign(NM[id], EXTRA.nm[id]);
+Object.assign(DICT, EXTRA.dict);
+[...SAP_VER, ...SAP_MOD].forEach(o => {
+  Object.assign(o, (EXTRA.sap || {})[o.k]);
+  const re = (EXTRA.sapRe || {})[o.k];                                  // palabras de otros idiomas que también tildan la opción
+  if (re) o.re = o.re ? new RegExp(o.re.source + "|" + re.source, "i") : re;
+});
+
+const sapName = o => o[UI] || o.en;
+
 function renderSap() {
   const box = $("sapver"); if (!box) return;
-  const mk = (list, set, name) => list.map(o => `<label class="check"><input type="checkbox" data-k="${o.k}" data-g="${name}" ${set.has(o.k) ? "checked" : ""}><span>${esc(o[UI])}</span></label>`).join("");
+  const mk = (list, set, name) => list.map(o => `<label class="check"><input type="checkbox" data-k="${o.k}" data-g="${name}" ${set.has(o.k) ? "checked" : ""}><span>${esc(sapName(o))}</span></label>`).join("");
   box.innerHTML = mk(SAP_VER, selVer, "ver");
   $("sapmods").innerHTML = mk(SAP_MOD, selMod, "mod");
   document.querySelectorAll("#sapbox input[type=checkbox]").forEach(cb => cb.onchange = () => {
@@ -249,12 +262,12 @@ function sapParse(txt) {
   if (f.s4op && !habla4) f.s4op = false;                              // "on-premise" suelto no basta: tiene que hablar de S/4
   if (f.s4pub || f.s4priv || f.s4op) f.s4 = false;                    // ya se sabe la edición: no tildar la genérica
   if (f.none) {                                                       // "no usamos SAP" excluye todo lo demás
-    selVer.clear(); selVer.add("none"); hits.push(SAP_VER.find(o => o.k === "none")[UI]);
+    selVer.clear(); selVer.add("none"); hits.push(sapName(SAP_VER.find(o => o.k === "none")));
   } else {
-    SAP_VER.forEach(o => { if (f[o.k]) { selVer.add(o.k); hits.push(o[UI]); } });
+    SAP_VER.forEach(o => { if (f[o.k]) { selVer.add(o.k); hits.push(sapName(o)); } });
     if (hits.length) ["unk","none"].forEach(x => selVer.delete(x));
   }
-  SAP_MOD.forEach(o => { if (o.re.test(txt)) { selMod.add(o.k); hits.push(o[UI]); } });
+  SAP_MOD.forEach(o => { if (o.re.test(txt)) { selMod.add(o.k); hits.push(sapName(o)); } });
   return hits;
 }
 
@@ -283,6 +296,7 @@ function initSap() {
 
 let UI = "es";
 const t = k => I18N[UI][k];
+const webLang = () => ["es","en","pt"].includes(UI) ? UI : "en";          // ai-q.fit solo tiene páginas en ES, EN y PT
 
 // ---------- Idioma: país del visitante → idioma del navegador; la elección manual se recuerda ----------
 const PT_C = ["BR","PT","AO","MZ","CV","GW","ST","TL"];
@@ -298,7 +312,7 @@ function aplicarIdioma(l, manual) {
   document.documentElement.lang = l;
   document.title = T.title;
   const md = document.querySelector('meta[name="description"]'); if (md) md.content = T.desc;
-  const sol = "https://ai-q.fit/soluciones" + (l === "es" ? "" : "-" + l) + ".html";
+  const sol = "https://ai-q.fit/soluciones" + (l === "es" ? "" : "-" + webLang()) + ".html";
   if ($("navsol")) $("navsol").href = sol;
   if ($("navcta") && window.AS_CFG && window.AS_CFG.whatsapp) $("navcta").href = ctaHref();
   document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = T[el.dataset.i18n].replace("{SOL}", sol); });
@@ -415,6 +429,8 @@ function pintar(d, scroll) {
 
 async function evaluar() {
   if (ocupado) return;
+  if (CFG.antesDeEnviar && !(await CFG.antesDeEnviar())) return;        // la app pide permiso antes del primer envío
+  if (ocupado) return;
   ocupado = true;
   const out = $("out");
   const t2 = $("t2");
@@ -429,11 +445,11 @@ async function evaluar() {
     if (!r.ok) throw new Error(d.error || "Error");
   } catch (e) {
     d = null;
-    errHtml = '<div class="err" role="alert">' + esc(e.message || t("fail")) + '</div>';
+    errHtml = '<div class="err" role="alert">' + esc(e instanceof TypeError ? t("fail") : e.message || t("fail")) + '</div>';
   }
   hideThinking();
   out.classList.remove("busy");
-  if (d) pintar(d, true);
+  if (d) { pintar(d, true); if (CFG.alResultado) CFG.alResultado(d, contexto); }
   else { out.querySelectorAll(".err").forEach(e => e.remove()); out.insertAdjacentHTML("afterbegin", errHtml); }
   $("t").disabled = false;
   if ($("t2")) $("t2").disabled = false;
@@ -458,7 +474,7 @@ function render(d) {
         <p class="q">${esc(d.pregunta || t("defq"))}</p>
         <textarea id="t2" class="textarea" maxlength="600" style="min-height:90px" placeholder="${esc(t("ans_ph"))}" aria-label="${esc(t("ans_aria"))}"></textarea>
         <div class="row"><div class="btns">
-          <select id="lang2" class="select" hidden aria-label="${esc(t("dict_lang"))}"><option value="es-AR">ES</option><option value="en-US">EN</option><option value="pt-BR">PT</option></select>
+          <select id="lang2" class="select" hidden aria-label="${esc(t("dict_lang"))}">${Object.keys(DICT).map(l => `<option value="${DICT[l]}">${l.toUpperCase()}</option>`).join("")}</select>
           <button id="mic2" class="btn mic" type="button" hidden aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8"/><path d="M3 7.5a5 5 0 0010 0M8 12.5v2"/></svg><span class="dot"></span><span class="lbl">${esc(t("dictar"))}</span></button>
         </div><button id="go2" class="btn primary" type="button">${esc(t("answer"))}</button></div>
         <p id="micmsg2" style="font-size:12px;color:var(--aq-ink2);margin:10px 0 0;min-height:1em" aria-live="polite"></p>
@@ -473,7 +489,7 @@ function render(d) {
     const n = NM[m.id];
     const nombre = UI !== "es" && n ? n[UI][0] : m.nombre;
     const area = UI !== "es" && n ? n[UI][1] : m.area;
-    const url = UI !== "es" && n && n.pag ? `https://ai-q.fit/${n.pag}-${UI}.html` : m.url;
+    const url = UI !== "es" && n && n.pag ? `https://ai-q.fit/${n.pag}-${webLang()}.html` : m.url;
     return `<div class="match"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(nombre)}</a>
     <span class="label-tag ${m.tipo === 'directo' ? 'accent' : ''}">${esc(t(m.tipo) || m.tipo)}</span>
     <p>${esc(area)} · ${esc(m.por_que)}</p></div>`;
@@ -491,7 +507,7 @@ function render(d) {
   <section class="panel"><div class="panel-header"><span>${esc(t("how"))}</span></div><div class="panel-body"><p style="margin:0">${esc(d.como_se_automatizaria)}</p></div></section>
   ${val ? `<section class="panel"><div class="panel-header"><span>${esc(t("validate"))}</span></div><div class="panel-body"><ul>${val}</ul></div></section>` : ""}
   <div class="cta"><a class="btn accent btn-lg" href="${ctaHref()}" target="_blank" rel="noopener">${esc(t("cta1"))}</a>
-  <a class="btn btn-lg" href="mailto:${ctaMail()}?subject=${encodeURIComponent(t("mailsub"))}">${esc(t("cta2"))}</a></div>
+  <a class="btn btn-lg" href="mailto:${ctaMail()}?subject=${encodeURIComponent(t("mailsub"))}">${esc(t("cta2"))}</a>${CFG.app ? `<button class="btn btn-lg" type="button" id="compartir">${esc(t("app_share"))}</button>` : ""}</div>
   <div style="height:var(--aq-space-6)"></div>`;
 }
 
@@ -502,6 +518,7 @@ initSap();
   let guardado = null;
   try { guardado = localStorage.getItem("as_lang"); } catch {}
   if (guardado && I18N[guardado]) { aplicarIdioma(guardado, false); eligioIdioma = true; return; }
+  if (CFG.app) { const l = (navigator.language || "").slice(0, 2).toLowerCase(); aplicarIdioma(I18N[l] ? l : "en", false); return; }
   aplicarIdioma(porNavegador(), false);                 // pinta ya, sin esperar la red
   try {
     const r = await fetch("/cdn-cgi/trace", {cache: "no-store"});

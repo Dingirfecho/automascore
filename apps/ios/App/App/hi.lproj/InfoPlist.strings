@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "AutomaScore माइक्रोफ़ोन का इस्तेमाल करता है ताकि आप अपनी प्रक्रिया टाइप करने के बजाय बोलकर बता सकें।";
+"NSSpeechRecognitionUsageDescription" = "AutomaScore आपकी कही बात को टेक्स्ट में बदलता है ताकि आप आकलन से पहले उसे जाँच सकें।";

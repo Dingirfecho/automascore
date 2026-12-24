@@ -8,7 +8,9 @@ const ALLOWED_ORIGINS = [
   "https://automascore.com",
   "https://www.automascore.com",
   "https://ai-q.fit",
-  "https://www.ai-q.fit"
+  "https://www.ai-q.fit",
+  "capacitor://localhost",   // app de iPhone
+  "https://localhost"        // app de Android
 ];
 const MODEL = "claude-sonnet-5-5";
 const MIN_CHARS = 25;
@@ -38,7 +40,7 @@ RÚBRICA: puntuá cada criterio de 1 a 5 (entero):
 - riesgo_bajo: 5 = un error es barato o fácil de revisar; 1 = error crítico sin supervisión posible
 
 REGLAS:
-- Respondé en el mismo idioma en que escribió el visitante (español, inglés o portugués). Si no se puede determinar, usá el de <idioma_interfaz> (es, en o pt). Los campos "resumen", "pregunta", "por_que", "como_se_automatizaria" y "puntos_a_validar" van en ese idioma; los ids del catálogo no se traducen.
+- Respondé en el mismo idioma en que escribió el visitante (español, inglés, portugués, francés, griego o hindi). Si no se puede determinar, usá el de <idioma_interfaz> (es, en, pt, fr, el o hi). Los campos "resumen", "pregunta", "por_que", "como_se_automatizaria" y "puntos_a_validar" van en ese idioma; los ids del catálogo no se traducen.
 - Elegí 0 a 3 soluciones del catálogo realmente relacionadas (campo "id"). Si ninguna aplica, devolvé matches vacío y decilo con honestidad. Un match es "directo" si el catálogo ya lo resuelve, o "adaptable" si es un proceso parecido que requeriría ajustes.
 - Si el texto es vago, no describe un proceso, o no es un problema laboral, poné "suficiente_info": false y pedí en "pregunta" el dato que más falta. No fuerces un puntaje.
 - Sé realista: esto es una estimación orientativa, no un diagnóstico. No prometas ahorros numéricos para el caso del visitante; si querés dar contexto, podés mencionar lo que figura en "resultados_publicados" de una solución, aclarando que son resultados de esa solución y no una promesa para su caso.
@@ -61,7 +63,10 @@ Devolvé SOLO un JSON válido, sin texto extra ni markdown, con esta forma exact
 const MSG = {
   es: { method:"Método no permitido", origin:"Origen no permitido", limit:"Demasiadas consultas. Probá en unos minutos.", json:"JSON inválido", short:"Contanos un poco más para poder evaluarlo.", fail:"No pudimos evaluar el caso ahora. Probá de nuevo.", odd:"Respuesta inesperada. Probá de nuevo." },
   en: { method:"Method not allowed", origin:"Origin not allowed", limit:"Too many requests. Please try again in a few minutes.", json:"Invalid JSON", short:"Tell us a bit more so we can score it.", fail:"We couldn't score this case right now. Please try again.", odd:"Unexpected response. Please try again." },
-  pt: { method:"Método não permitido", origin:"Origem não permitida", limit:"Muitas consultas. Tente novamente em alguns minutos.", json:"JSON inválido", short:"Conte um pouco mais para podermos avaliar.", fail:"Não conseguimos avaliar o caso agora. Tente novamente.", odd:"Resposta inesperada. Tente novamente." }
+  pt: { method:"Método não permitido", origin:"Origem não permitida", limit:"Muitas consultas. Tente novamente em alguns minutos.", json:"JSON inválido", short:"Conte um pouco mais para podermos avaliar.", fail:"Não conseguimos avaliar o caso agora. Tente novamente.", odd:"Resposta inesperada. Tente novamente." },
+  fr: { method:"Méthode non autorisée", origin:"Origine non autorisée", limit:"Trop de demandes. Réessayez dans quelques minutes.", json:"JSON invalide", short:"Donnez-nous un peu plus de détails pour que nous puissions l'évaluer.", fail:"Impossible d'évaluer ce cas pour le moment. Réessayez.", odd:"Réponse inattendue. Réessayez." },
+  el: { method:"Η μέθοδος δεν επιτρέπεται", origin:"Η προέλευση δεν επιτρέπεται", limit:"Πάρα πολλά αιτήματα. Δοκιμάστε ξανά σε λίγα λεπτά.", json:"Μη έγκυρο JSON", short:"Πείτε μας λίγα περισσότερα για να μπορέσουμε να το αξιολογήσουμε.", fail:"Δεν μπορέσαμε να αξιολογήσουμε την περίπτωση τώρα. Δοκιμάστε ξανά.", odd:"Μη αναμενόμενη απάντηση. Δοκιμάστε ξανά." },
+  hi: { method:"यह विधि मान्य नहीं है", origin:"यह स्रोत मान्य नहीं है", limit:"बहुत सारे अनुरोध आ गए हैं। कुछ मिनट बाद फिर कोशिश करें।", json:"अमान्य JSON", short:"थोड़ा और बताइए ताकि हम इसका आकलन कर सकें।", fail:"अभी इस मामले का आकलन नहीं हो सका। फिर कोशिश करें।", odd:"अनपेक्षित उत्तर मिला। फिर कोशिश करें।" }
 };
 
 // Normaliza el entorno SAP que declara el visitante: solo textos cortos, cantidades acotadas.
@@ -103,7 +108,7 @@ export default {
     let texto, lang, brand, sap;
     try { ({ texto, lang, brand, sap } = await request.json()); } catch { return json({ error: MSG.es.json }, 400, origin); }
     lang = MSG[lang] ? lang : "es";
-    brand = brand === "bci" ? "bci" : "aiq";
+    brand = ["bci", "app"].includes(brand) ? brand : "aiq";
     sap = limpiarSap(sap);
     const M = MSG[lang];
 
@@ -181,7 +186,7 @@ export default {
           request.cf?.country || "",                         // país (agregado)
           texto.includes("[Respuesta del visitante]") ? "2da" : "1ra", // primera o segunda ronda
           (out.matches || []).map(m => m.id).join(","),      // ids del catálogo sugeridos
-          brand,                                             // aiq | bci
+          brand,                                             // aiq | bci | app
           sap ? sap.version.join(",") : ""                   // versión SAP declarada (solo versión, no texto libre)
         ],
         doubles: [1, out.puntaje || 0, sap ? sap.modulos.length : 0]                     // 1 = una evaluación; puntaje

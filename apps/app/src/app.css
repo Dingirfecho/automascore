@@ -1,0 +1,50 @@
+/* Lo propio de la app: barras fijas, pestañas, historial y diálogo. */
+:root{--arriba:env(safe-area-inset-top,0px);--abajo:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(var(--arriba) + 72px);-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(var(--abajo) + 72px);-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.site-header{padding-top:var(--arriba)}
+.site-header-inner{padding:10px 20px}
+.brand-mark{width:28px;height:28px}
+.brand-wordmark{font-size:19px}
+#idioma{width:auto;padding:8px 32px 8px 10px;font-size:13px}
+.wrap{padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.hero{margin:28px 0 24px}
+.hero h1,.titulo{font-size:clamp(30px,9vw,48px);line-height:1.05;margin:0 0 12px}
+.titulo{margin-top:28px}
+.panel-body{padding:18px}
+/* iOS agranda la página si el campo tiene letra de menos de 16 px */
+.textarea,.select{font-size:16px}
+.chips{margin:14px 0 0}
+.chip{min-height:36px}
+#go{width:100%;justify-content:center;margin-bottom:24px}
+.cta{flex-direction:column}.cta .btn{justify-content:center;text-align:center}
+summary.panel-header{cursor:pointer;list-style:none;min-height:46px}
+summary.panel-header::-webkit-details-marker{display:none}
+details:not([open])>.panel-header{border-bottom:0}
+.check input{width:100%;height:100%}
+.check span{min-height:40px}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:100;display:grid;grid-template-columns:repeat(3,1fr);background:var(--aq-paper);border-top:var(--aq-border);padding-bottom:var(--abajo)}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:54px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-right:var(--aq-border-thin);color:var(--aq-ink)}
+.tabs a:last-child{border-right:0}
+.tabs a[aria-current]{background:var(--aq-ink);color:var(--aq-paper)}
+body.escribiendo .tabs{display:none}
+
+.item{display:flex;align-items:stretch;border:var(--aq-border);background:var(--aq-paper);margin-bottom:12px}
+.item button{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:14px}
+.item .abrir{flex:1;min-width:0;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;color:var(--aq-ink)}
+.item .abrir b{font-family:var(--aq-font-display);font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.item .txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+.item time{display:block;font-size:11px;color:var(--aq-ink2);margin-top:4px}
+.item .borrar{border-left:var(--aq-border-thin);width:48px;text-align:center;font-size:18px}
+.vacio{border:1.5px dashed var(--aq-mute2);padding:24px;text-align:center}
+
+dialog{border:var(--aq-border);background:var(--aq-paper);color:var(--aq-ink);padding:22px;width:min(440px,calc(100vw - 40px))}
+dialog::backdrop{background:rgba(10,10,10,.55)}
+dialog h2{font-size:24px;margin:0 0 10px}
+dialog p{font-size:14px;margin:0 0 6px}
+.note{color:var(--aq-ink2)}
+
+/* El espaciado entre letras rompe las ligaduras del devanagari */
+:lang(hi) *{letter-spacing:0!important}

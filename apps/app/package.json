@@ -1,0 +1,32 @@
+{
+  "name": "automascore-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Apps de iPhone y Android de AutomaScore (Capacitor, usa el código de site/).",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build-www.mjs",
+    "test": "node build-www.mjs && node --test \"test/*.test.mjs\"",
+    "sync": "node build-www.mjs && cap sync",
+    "ios": "node build-www.mjs && cap sync ios && cap open ios",
+    "android": "node build-www.mjs && cap sync android && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capgo/capacitor-speech-recognition": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "esbuild": "^0.28.2"
+  }
+}
