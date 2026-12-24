@@ -28,7 +28,7 @@ const T = {
 };
 const datos = x => ({suficiente_info: true, puntaje: 86, nivel: "alta", criterios: {repetitividad:5, reglas_claras:5, datos:4, integracion:4, impacto:4, riesgo_bajo:4}, resumen: x.r,
   matches: [{id:"bancos", tipo:"directo", nombre:"Extractos Bancarios", area:"Finanzas", url:"https://ai-q.fit/bancos.html", por_que: x.p}], como_se_automatizaria: x.c, puntos_a_validar: x.v});
-const EQUIPOS = {iphone: [402, 874, 3], ipad: [1032, 1376, 2], android: [360, 640, 3]};
+const EQUIPOS = {iphone: [440, 956, 3], ipad: [1032, 1376, 2], android: [360, 640, 3]};
 
 (async () => {
   const srv = http.createServer((q, r) => {

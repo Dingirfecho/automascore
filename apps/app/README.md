@@ -27,6 +27,11 @@ npm run android    # abre Android Studio
 ## GitHub Actions
 
 - **Compilar apps**: corre con cada cambio. Deja un `.apk` de prueba y una captura del simulador de iPhone. No publica nada.
-- **Publicar apps**: se lanza a mano, firma y sube a TestFlight y Google Play. Necesita los secrets que figuran al comienzo de `.github/workflows/publicar-apps.yml`; se cargan con `scripts/cargar-claves-apple.sh` y `scripts/crear-clave-android.sh`. El primer `.aab` de Android hay que subirlo a mano en Play Console.
+- **Subir Worker**: sube la API y prueba tres evaluaciones reales. Necesita `CLOUDFLARE_API_TOKEN` (plantilla *Edit Cloudflare Workers*).
+- **Crear clave de Android**: una sola vez, si no se usó `scripts/crear-clave-android.sh`. Necesita `ANDROID_KEYSTORE_PASSWORD`; el resultado se carga como `ANDROID_KEYSTORE`.
+- **Publicar apps**: se lanza a mano, firma y sube a TestFlight y Google Play. Para firmar el iPhone, la clave de Apple tiene que ser de rol Admin. El primer `.aab` de Android hay que subirlo a mano en Play Console.
+- **Cargar ficha de Apple** y **Cargar ficha de Google Play**: cargan textos, capturas y contacto desde `store/`. No envían nada a revisión. La de Apple, si la app todavía no existe, solo registra el identificador.
+
+Los secrets que usa cada uno figuran al comienzo de su archivo en `.github/workflows/`. Se cargan en *Settings → Secrets and variables → Actions* o con los scripts de `scripts/`.
 
 Política de privacidad para las fichas de las tiendas: `https://automascore.com/privacy/`.

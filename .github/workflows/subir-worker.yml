@@ -1,0 +1,39 @@
+# Sube el Worker (api.automascore.com) sin usar una computadora propia y comprueba que las apps puedan usarlo.
+# Necesita el secret CLOUDFLARE_API_TOKEN: un token de Cloudflare hecho con la plantilla "Edit Cloudflare Workers".
+# La clave de Anthropic ya está guardada en el Worker y no se toca.
+name: Subir Worker
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+concurrency: subir-worker
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, package-manager-cache: false }
+      - name: Subir
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Falta el secret CLOUDFLARE_API_TOKEN"; exit 1; }
+          npx --yes wrangler@4 deploy --config wrangler.toml
+      - name: Probar una evaluación desde la web y desde las dos apps
+        run: |
+          sleep 15
+          probar() {
+            code=$(curl -sS -m 90 -o r.json -w '%{http_code}' https://api.automascore.com -H "Origin: $1" -H 'Content-Type: application/json' \
+              -d "{\"lang\":\"$2\",\"brand\":\"$3\",\"texto\":\"Every month I copy each transaction from the bank PDF statements into a spreadsheet by hand.\"}")
+            echo "$1 $2: $code $(jq -c '{puntaje,nivel,resumen,error}' r.json)"
+            [ "$code" = 200 ] && jq -e '.puntaje' r.json > /dev/null
+          }
+          probar https://automascore.com es aiq
+          probar capacitor://localhost el app
+          probar https://localhost hi app
