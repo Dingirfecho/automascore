@@ -1,13 +1,12 @@
 // Carga en App Store Connect los textos, la categoría, las capturas, el precio (gratis), los países
-// (todos menos China y la Unión Europea) y el último build. No envía nada a revisión ni completa declaraciones.
+// (todos menos China) y el último build. No envía nada a revisión ni completa declaraciones.
 // Se puede correr otra vez: actualiza los textos y reemplaza las capturas.
 // Lo corre el workflow "Cargar ficha de Apple", con las claves del repositorio.
 import { createHash, createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const { P8, KEY_ID, ISSUER_ID, APP_ID } = process.env;
-// Países donde no sale por ahora: China, y la Unión Europea hasta decidir la declaración de comerciante.
-const SIN = 'CHN AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'.split(' ');
+const SIN = ['CHN']; // países donde no sale
 const here = new URL('.', import.meta.url);
 const texts = JSON.parse(readFileSync(new URL('fichas.json', here)));
 const version = JSON.parse(readFileSync(new URL('../package.json', here))).version;
@@ -24,7 +23,7 @@ function token() {
   const body = `${b64({ alg: 'ES256', kid: KEY_ID.trim(), typ: 'JWT' })}.${b64({ iss: ISSUER_ID.trim(), iat: now, exp: now + 600, aud: 'appstoreconnect-v1' })}`;
   return `${body}.${sign('sha256', Buffer.from(body), { key, dsaEncoding: 'ieee-p1363' }).toString('base64url')}`;
 }
-async function api(method, path, data, included) {
+async function api(method, path, data, included, whole) {
   const r = await fetch(`https://api.appstoreconnect.apple.com${path}`, {
     method,
     headers: { authorization: `Bearer ${token()}`, 'content-type': 'application/json' },
@@ -32,7 +31,7 @@ async function api(method, path, data, included) {
   });
   const out = r.status === 204 ? {} : await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`${method} ${path.split('?')[0]}: ${r.status} ${(out.errors || []).map((e) => `${e.code}: ${e.detail}`).join(' | ')}`);
-  return out.data;
+  return whole ? out : out.data;
 }
 const link = (type, id) => ({ data: { type, id } });
 
@@ -85,14 +84,26 @@ await step('Precio', async () => {
 });
 await step('Países', async () => {
   const has = await api('GET', `/v1/apps/${app.id}/appAvailabilityV2`).catch(() => null);
-  if (has) return 'ya estaban elegidos';
+  if (has) {
+    let path = `/v2/appAvailabilities/${has.id}/territoryAvailabilities?limit=50&include=territory`, changed = 0, total = 0;
+    while (path) {
+      const page = await api('GET', path, undefined, undefined, true);
+      for (const x of page.data) {
+        const available = !SIN.includes(x.relationships.territory.data.id);
+        total += available;
+        if (x.attributes.available !== available) { await api('PATCH', `/v1/territoryAvailabilities/${x.id}`, { type: 'territoryAvailabilities', id: x.id, attributes: { available } }); changed++; }
+      }
+      path = page.links?.next?.replace('https://api.appstoreconnect.apple.com', '');
+    }
+    return `${total} países (${changed} cambiados)`;
+  }
   const all = await api('GET', '/v1/territories?limit=200'); // Apple los pide todos, también el que queda afuera
   const ids = all.map((t) => `\${${t.id}}`);
   await api('POST', '/v2/appAvailabilities', {
-    type: 'appAvailabilities', attributes: { availableInNewTerritories: false },
+    type: 'appAvailabilities', attributes: { availableInNewTerritories: true },
     relationships: { app: link('apps', app.id), territoryAvailabilities: { data: ids.map((id) => ({ type: 'territoryAvailabilities', id })) } },
   }, all.map((t, i) => ({ type: 'territoryAvailabilities', id: ids[i], attributes: { available: !SIN.includes(t.id) }, relationships: { territory: link('territories', t.id) } })));
-  return `${all.length - SIN.length} de ${all.length}, sin China ni la Unión Europea`;
+  return `${all.length - SIN.length} de ${all.length}, sin China`;
 });
 
 await step('Notas para la revisión', async () => {
