@@ -101,7 +101,8 @@ window.AS_EXTRA = {
       have: "Ce qui est déjà en service", nomatch: "Aucune solution du catalogue ne couvre ce cas tel quel, mais nous pouvons l'étudier sur mesure.",
       directo: "direct", adaptable: "adaptable",
       how: "Comment l'automatiser", validate: "À confirmer lors d'un appel",
-      cta1: "Réserver un appel →", cta2: "Demander un devis", mailsub: "Demande depuis AutomaScore"
+      cta1: "Réserver un appel →", cta2: "Demander un devis", mailsub: "Demande depuis AutomaScore",
+      wa_send: "Envoyer le résultat par WhatsApp", wa_hi: "Bonjour, voici mon résultat AutomaScore :", wa_proc: "Mon processus", wa_sol: "Solutions suggérées"
     },
     el: {
       tab_eval: "Αξιολόγηση", tab_hist: "Ιστορικό", tab_info: "Σχετικά", lang_label: "Γλώσσα",
@@ -154,7 +155,8 @@ window.AS_EXTRA = {
       have: "Τι λειτουργεί ήδη", nomatch: "Δεν βρήκαμε λύση του καταλόγου που να το καλύπτει ακριβώς, αλλά μπορούμε να το εξετάσουμε στα μέτρα σας.",
       directo: "άμεση", adaptable: "προσαρμόσιμη",
       how: "Πώς θα αυτοματοποιούνταν", validate: "Προς επιβεβαίωση σε κλήση",
-      cta1: "Κλείστε μια κλήση →", cta2: "Ζητήστε προσφορά", mailsub: "Ερώτημα από το AutomaScore"
+      cta1: "Κλείστε μια κλήση →", cta2: "Ζητήστε προσφορά", mailsub: "Ερώτημα από το AutomaScore",
+      wa_send: "Αποστολή αποτελέσματος στο WhatsApp", wa_hi: "Γεια σας, αυτό είναι το αποτέλεσμά μου στο AutomaScore:", wa_proc: "Η διαδικασία μου", wa_sol: "Προτεινόμενες λύσεις"
     },
     hi: {
       tab_eval: "आकलन", tab_hist: "इतिहास", tab_info: "परिचय", lang_label: "भाषा",
@@ -207,7 +209,8 @@ window.AS_EXTRA = {
       have: "जो पहले से चल रहा है", nomatch: "कैटलॉग में ऐसा कोई समाधान नहीं मिला जो इसे ज्यों का त्यों पूरा करे, लेकिन हम इसे आपकी ज़रूरत के हिसाब से देख सकते हैं।",
       directo: "सीधा", adaptable: "अनुकूलन योग्य",
       how: "इसे स्वचालित कैसे किया जाएगा", validate: "कॉल पर पक्का करने की बातें",
-      cta1: "कॉल बुक करें →", cta2: "कोटेशन माँगें", mailsub: "AutomaScore से पूछताछ"
+      cta1: "कॉल बुक करें →", cta2: "कोटेशन माँगें", mailsub: "AutomaScore से पूछताछ",
+      wa_send: "नतीजा WhatsApp पर भेजें", wa_hi: "नमस्ते, यह मेरा AutomaScore नतीजा है:", wa_proc: "मेरी प्रक्रिया", wa_sol: "सुझाए गए समाधान"
     }
   },
   // Nombre y área de cada solución del catálogo

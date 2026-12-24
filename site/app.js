@@ -4,6 +4,8 @@ const CALENDLY = "https://calendly.com/dingirfecho/ai-strategy-discovery-call";
 const WA_TXT = {es:"Hola, usé AutomaScore y quisiera conversar sobre mi caso.", en:"Hi, I used AutomaScore and I'd like to talk about my case.", pt:"Olá, usei o AutomaScore e gostaria de conversar sobre o meu caso."};
 // Contacto: si la página define whatsapp (versión BCI) se usa WhatsApp; si no, la agenda de AI-Q.
 const ctaHref = () => (window.AS_CFG && window.AS_CFG.whatsapp) ? `https://wa.me/${window.AS_CFG.whatsapp}?text=${encodeURIComponent(WA_TXT[UI])}` : CALENDLY;
+// WhatsApp que recibe los resultados que el visitante decide enviar: el de la página, o el de AI-Q.
+const waResultados = () => (window.AS_CFG && window.AS_CFG.whatsapp) || "5491128575753";
 const ctaMail = () => (window.AS_CFG && window.AS_CFG.mail) || "fedeandino@ai-q.fit";
 const MAXC = 2000;
 const CFG = window.AS_CFG || {};
@@ -55,7 +57,8 @@ const I18N = {
     have: "Lo que ya tenemos funcionando", nomatch: "No encontramos una solución del catálogo que lo cubra tal cual, pero podemos evaluarlo a medida.",
     directo: "directo", adaptable: "adaptable",
     how: "Cómo se automatizaría", validate: "A validar en una llamada",
-    cta1: "Agendá una llamada →", cta2: "Pedí una cotización", mailsub: "Consulta desde AutomaScore"
+    cta1: "Agendá una llamada →", cta2: "Pedí una cotización", mailsub: "Consulta desde AutomaScore",
+    wa_send: "Enviar resultado por WhatsApp", wa_hi: "Hola, este es mi resultado de AutomaScore:", wa_proc: "Mi proceso", wa_sol: "Soluciones sugeridas"
   },
   en: {
     title: "AutomaScore · How automatable is your problem?",
@@ -97,7 +100,8 @@ const I18N = {
     have: "What we already have running", nomatch: "We didn't find a catalog solution that covers it as is, but we can assess it as a custom build.",
     directo: "direct", adaptable: "adaptable",
     how: "How it would be automated", validate: "To confirm on a call",
-    cta1: "Book a call →", cta2: "Request a quote", mailsub: "Inquiry from AutomaScore"
+    cta1: "Book a call →", cta2: "Request a quote", mailsub: "Inquiry from AutomaScore",
+    wa_send: "Send result on WhatsApp", wa_hi: "Hi, this is my AutomaScore result:", wa_proc: "My process", wa_sol: "Suggested solutions"
   },
   pt: {
     title: "AutomaScore · Quão automatizável é o seu problema?",
@@ -139,7 +143,8 @@ const I18N = {
     have: "O que já temos funcionando", nomatch: "Não encontramos uma solução do catálogo que cubra isso como está, mas podemos avaliar sob medida.",
     directo: "direto", adaptable: "adaptável",
     how: "Como seria automatizado", validate: "A validar em uma conversa",
-    cta1: "Agende uma conversa →", cta2: "Peça um orçamento", mailsub: "Consulta pelo AutomaScore"
+    cta1: "Agende uma conversa →", cta2: "Peça um orçamento", mailsub: "Consulta pelo AutomaScore",
+    wa_send: "Enviar resultado pelo WhatsApp", wa_hi: "Olá, este é o meu resultado do AutomaScore:", wa_proc: "Meu processo", wa_sol: "Soluções sugeridas"
   }
 };
 // Nombres y áreas de las soluciones en EN/PT (en ES vienen del Worker). consorcios no tiene página en EN/PT.
@@ -466,6 +471,22 @@ $("go").onclick = () => {
   evaluar();
 };
 
+const nombreSol = m => UI !== "es" && NM[m.id] ? NM[m.id][UI][0] : m.nombre;
+
+// Mensaje de WhatsApp con el resultado. El visitante lo ve y lo envía desde su propio WhatsApp.
+function waHref(d) {
+  const corto = (s, n) => { const c = [...String(s || "").trim()]; return c.length > n ? c.slice(0, n).join("").trimEnd() + "…" : c.join(""); };
+  const sol = (d.matches || []).map(nombreSol).join(", ");
+  const txt = [
+    t("wa_hi"),
+    `*${d.puntaje}/100* (${t("niv_" + d.nivel) || d.nivel})`,
+    `*${t("wa_proc")}:* ${corto(contexto.split("\n\n[Pregunta")[0], 500)}`,
+    corto(d.resumen, 500),
+    sol && `*${t("wa_sol")}:* ${sol}`
+  ].filter(Boolean).join("\n\n");
+  return `https://wa.me/${waResultados()}?text=${encodeURIComponent(txt)}`;
+}
+
 function render(d) {
   if (d.suficiente_info === false) {
     return `<section class="panel"><div class="panel-header"><span><span class="accent">${NUM}</span> / ${esc(t("need"))}</span></div>
@@ -487,7 +508,7 @@ function render(d) {
   }).join("");
   const matches = (d.matches || []).map(m => {
     const n = NM[m.id];
-    const nombre = UI !== "es" && n ? n[UI][0] : m.nombre;
+    const nombre = nombreSol(m);
     const area = UI !== "es" && n ? n[UI][1] : m.area;
     const url = UI !== "es" && n && n.pag ? `https://ai-q.fit/${n.pag}-${webLang()}.html` : m.url;
     return `<div class="match"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(nombre)}</a>
@@ -507,6 +528,7 @@ function render(d) {
   <section class="panel"><div class="panel-header"><span>${esc(t("how"))}</span></div><div class="panel-body"><p style="margin:0">${esc(d.como_se_automatizaria)}</p></div></section>
   ${val ? `<section class="panel"><div class="panel-header"><span>${esc(t("validate"))}</span></div><div class="panel-body"><ul>${val}</ul></div></section>` : ""}
   <div class="cta"><a class="btn accent btn-lg" href="${ctaHref()}" target="_blank" rel="noopener">${esc(t("cta1"))}</a>
+  <a class="btn btn-lg" id="wares" href="${esc(waHref(d))}" target="_blank" rel="noopener">${esc(t("wa_send"))}</a>
   <a class="btn btn-lg" href="mailto:${ctaMail()}?subject=${encodeURIComponent(t("mailsub"))}">${esc(t("cta2"))}</a>${CFG.app ? `<button class="btn btn-lg" type="button" id="compartir">${esc(t("app_share"))}</button>` : ""}</div>
   <div style="height:var(--aq-space-6)"></div>`;
 }
