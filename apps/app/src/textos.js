@@ -8,7 +8,7 @@ window.AS_EXTRA = {
     es: {
       tab_eval: "Evaluar", tab_hist: "Historial", tab_info: "Acerca de", lang_label: "Idioma",
       sap_toggle: "¿Usás SAP?",
-      app_share: "Compartir",
+      app_share: "Compartir", app_ai: "Resultado generado con inteligencia artificial. Puede tener errores.", app_report: "Informar un problema",
       hist_title: "Tus evaluaciones", hist_note: "Se guardan solo en este teléfono.",
       hist_empty: "Todavía no evaluaste ningún proceso.", hist_clear: "Borrar todo", hist_clear_q: "¿Borrar todas las evaluaciones guardadas en este teléfono?", hist_del: "Borrar",
       consent_title: "Antes de enviar",
@@ -23,7 +23,7 @@ window.AS_EXTRA = {
     en: {
       tab_eval: "Score", tab_hist: "History", tab_info: "About", lang_label: "Language",
       sap_toggle: "Do you use SAP?",
-      app_share: "Share",
+      app_share: "Share", app_ai: "Result generated with artificial intelligence. It may contain errors.", app_report: "Report a problem",
       hist_title: "Your scores", hist_note: "Stored only on this phone.",
       hist_empty: "You haven't scored a process yet.", hist_clear: "Delete all", hist_clear_q: "Delete every score stored on this phone?", hist_del: "Delete",
       consent_title: "Before you send",
@@ -38,7 +38,7 @@ window.AS_EXTRA = {
     pt: {
       tab_eval: "Avaliar", tab_hist: "Histórico", tab_info: "Sobre", lang_label: "Idioma",
       sap_toggle: "Você usa SAP?",
-      app_share: "Compartilhar",
+      app_share: "Compartilhar", app_ai: "Resultado gerado com inteligência artificial. Pode conter erros.", app_report: "Relatar um problema",
       hist_title: "Suas avaliações", hist_note: "Ficam guardadas só neste celular.",
       hist_empty: "Você ainda não avaliou nenhum processo.", hist_clear: "Apagar tudo", hist_clear_q: "Apagar todas as avaliações guardadas neste celular?", hist_del: "Apagar",
       consent_title: "Antes de enviar",
@@ -53,7 +53,7 @@ window.AS_EXTRA = {
     fr: {
       tab_eval: "Évaluer", tab_hist: "Historique", tab_info: "À propos", lang_label: "Langue",
       sap_toggle: "Vous utilisez SAP ?",
-      app_share: "Partager",
+      app_share: "Partager", app_ai: "Résultat généré par intelligence artificielle. Il peut contenir des erreurs.", app_report: "Signaler un problème",
       hist_title: "Vos évaluations", hist_note: "Elles sont conservées uniquement sur ce téléphone.",
       hist_empty: "Vous n'avez encore évalué aucun processus.", hist_clear: "Tout supprimer", hist_clear_q: "Supprimer toutes les évaluations conservées sur ce téléphone ?", hist_del: "Supprimer",
       consent_title: "Avant l'envoi",
@@ -107,7 +107,7 @@ window.AS_EXTRA = {
     el: {
       tab_eval: "Αξιολόγηση", tab_hist: "Ιστορικό", tab_info: "Σχετικά", lang_label: "Γλώσσα",
       sap_toggle: "Χρησιμοποιείτε SAP;",
-      app_share: "Κοινοποίηση",
+      app_share: "Κοινοποίηση", app_ai: "Το αποτέλεσμα δημιουργήθηκε με τεχνητή νοημοσύνη. Μπορεί να περιέχει λάθη.", app_report: "Αναφορά προβλήματος",
       hist_title: "Οι αξιολογήσεις σας", hist_note: "Αποθηκεύονται μόνο σε αυτό το τηλέφωνο.",
       hist_empty: "Δεν έχετε αξιολογήσει ακόμη καμία διαδικασία.", hist_clear: "Διαγραφή όλων", hist_clear_q: "Να διαγραφούν όλες οι αξιολογήσεις που είναι αποθηκευμένες σε αυτό το τηλέφωνο;", hist_del: "Διαγραφή",
       consent_title: "Πριν από την αποστολή",
@@ -161,7 +161,7 @@ window.AS_EXTRA = {
     hi: {
       tab_eval: "आकलन", tab_hist: "इतिहास", tab_info: "परिचय", lang_label: "भाषा",
       sap_toggle: "क्या आप SAP इस्तेमाल करते हैं?",
-      app_share: "साझा करें",
+      app_share: "साझा करें", app_ai: "यह नतीजा कृत्रिम बुद्धिमत्ता से बना है। इसमें ग़लतियाँ हो सकती हैं।", app_report: "समस्या की सूचना दें",
       hist_title: "आपके आकलन", hist_note: "ये सिर्फ़ इसी फ़ोन पर सहेजे जाते हैं।",
       hist_empty: "आपने अभी तक किसी प्रक्रिया का आकलन नहीं किया है।", hist_clear: "सब मिटाएँ", hist_clear_q: "क्या इस फ़ोन पर सहेजे गए सभी आकलन मिटा दिए जाएँ?", hist_del: "मिटाएँ",
       consent_title: "भेजने से पहले",

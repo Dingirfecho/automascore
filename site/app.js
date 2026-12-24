@@ -530,6 +530,7 @@ function render(d) {
   ${val ? `<section class="panel"><div class="panel-header"><span>${esc(t("validate"))}</span></div><div class="panel-body"><ul>${val}</ul></div></section>` : ""}
   <div class="cta"><a class="btn accent btn-lg" href="${ctaHref()}" target="_blank" rel="noopener">${esc(t("cta1"))}</a>
   <a class="btn btn-lg" href="mailto:${ctaMail()}?subject=${encodeURIComponent(t("mailsub"))}">${esc(t("cta2"))}</a>${CFG.app ? `<button class="btn btn-lg" type="button" id="compartir">${esc(t("app_share"))}</button>` : ""}</div>
+  ${CFG.app ? `<p class="note" style="margin-top:14px">${esc(t("app_ai"))} <a href="mailto:${ctaMail()}?subject=${encodeURIComponent(t("app_report"))}&body=${encodeURIComponent(d.resumen || "")}">${esc(t("app_report"))}</a></p>` : ""}
   <div style="height:var(--aq-space-6)"></div>`;
 }
 
