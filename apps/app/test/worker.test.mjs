@@ -31,3 +31,15 @@ test('los errores salen en francés, griego e hindi', async () => {
   for (const [lang, re] of [['fr', /détails/], ['el', /Πείτε/], ['hi', /बताइए/]])
     assert.match((await (await pedir('https://localhost', { texto: 'x', lang })).json()).error, re);
 });
+
+test('las soluciones nuevas salen en el idioma del visitante aunque la app sea anterior', async () => {
+  const antes = RESP.matches;
+  RESP.matches = [{ id: 'cobranza', tipo: 'directo', por_que: 'x' }, { id: 'inventada', tipo: 'directo', por_que: 'x' }];
+  const ver = async lang => (await (await pedir('capacitor://localhost', { texto: 'Cada semana reclamo a mano las facturas vencidas.', lang })).json()).matches;
+  const [en, ...resto] = await ver('en');
+  assert.equal(resto.length, 0);
+  assert.equal(en.nombre, 'Overdue Invoice Collections');
+  assert.equal(en.url, 'https://ai-q.fit/cobranza-en.html');
+  assert.equal((await ver('es'))[0].nombre, 'Cobranza de Facturas Vencidas');
+  RESP.matches = antes;
+});

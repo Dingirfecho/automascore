@@ -3,6 +3,8 @@
 // Deploy: wrangler deploy  |  wrangler secret put ANTHROPIC_API_KEY
 
 import CATALOGO from "./catalogo.json";
+// Nombre, área y página en otros idiomas de las soluciones que las apps ya instaladas no traen en su código.
+import NOMBRES from "./nombres.json";
 
 const ALLOWED_ORIGINS = [
   "https://automascore.com",
@@ -169,7 +171,11 @@ export default {
     out.matches = (out.matches || [])
       .map(m => {
         const c = CATALOGO.find(x => x.id === m.id);
-        return c ? { ...m, nombre: c.nombre, area: c.area, url: c.url } : null;
+        if (!c) return null;
+        const n = NOMBRES[m.id];
+        const [nombre, area] = n?.[lang] || [c.nombre, c.area];
+        const url = lang !== "es" && n?.pag ? `https://ai-q.fit/${n.pag}-${lang === "pt" ? "pt" : "en"}.html` : c.url;
+        return { ...m, nombre, area, url };
       })
       .filter(Boolean)
       .slice(0, 3);
