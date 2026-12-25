@@ -34,7 +34,7 @@ jobs:
           npx --yes wrangler@4 deploy --config wrangler.toml
       - name: Probar una evaluación desde la web y desde las dos apps
         run: |
-          sleep 15
+          sleep 60 # el cambio tarda en llegar a todos los servidores
           probar() {
             code=$(curl -sS -m 90 -o r.json -w '%{http_code}' https://api.automascore.com -H "Origin: $1" -H 'Content-Type: application/json' \
               -d "{\"lang\":\"$2\",\"brand\":\"$3\",\"texto\":\"Every month I copy each transaction from the bank PDF statements into a spreadsheet by hand.\"}")
