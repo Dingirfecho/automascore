@@ -37,10 +37,13 @@ jobs:
           sleep 60 # el cambio tarda en llegar a todos los servidores
           probar() {
             code=$(curl -sS -m 90 -o r.json -w '%{http_code}' https://api.automascore.com -H "Origin: $1" -H 'Content-Type: application/json' \
-              -d "{\"lang\":\"$2\",\"brand\":\"$3\",\"texto\":\"Every month I copy each transaction from the bank PDF statements into a spreadsheet by hand.\"}")
-            echo "$1 $2: $code $(jq -c '{puntaje,nivel,resumen,error}' r.json)"
+              -d "{\"lang\":\"$2\",\"brand\":\"$3\",\"texto\":\"${4:-Every month I copy each transaction from the bank PDF statements into a spreadsheet by hand.}\"}")
+            echo "$1 $2: $code $(jq -c '{puntaje,nivel,resumen,error,soluciones:[.matches[]?.id]}' r.json)"
             [ "$code" = 200 ] && jq -e '.puntaje' r.json > /dev/null
           }
           probar https://automascore.com es aiq
           probar capacitor://localhost el app
           probar https://localhost hi app
+          probar https://automascore.com es aiq "Cada semana reviso en una planilla qué facturas vencieron y le escribo a cada cliente para reclamar el pago."
+          jq -e '[.matches[].id] | index("cobranza")' r.json > /dev/null || { echo "::error::No recomendó la solución de cobranza"; exit 1; }
+          echo "La web anuncia: $(curl -sS -m 30 https://automascore.com/app.js | grep -oE 'las [0-9]+ soluciones' | head -1)"

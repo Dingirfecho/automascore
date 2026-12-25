@@ -46,7 +46,7 @@ const I18N = {
     ex3t: "Mi jefe decide a ojo qué proveedores renegociar según cómo le cae cada uno.",
     note1: "Es una estimación orientativa basada en lo que escribas, no un diagnóstico. No incluyas datos sensibles ni confidenciales de tu empresa; no guardamos tus datos en AutomaScore: el texto se envía a la API de Anthropic solo para generar la estimación. Solo contamos cuántas evaluaciones se hacen, sin texto ni identificadores.",
     note2: 'AutomaScore es una herramienta de <a href="https://ai-q.fit">AI-Q</a>, soluciones de automatización con IA. <a href="{SOL}">Ver todas las soluciones →</a>',
-    steps: ["Leyendo tu descripción","Cruzando con las 11 soluciones del catálogo","Puntuando 6 criterios","Armando tu informe"],
+    steps: ["Leyendo tu descripción","Cruzando con las 21 soluciones del catálogo","Puntuando 6 criterios","Armando tu informe"],
     thinking: "Analizando", secs: "unos segundos",
     short: "Contanos un poco más para poder evaluarlo.", fail: "No pudimos evaluar el caso. Probá de nuevo.",
     need: "Necesitamos un dato más", yourdesc: "Tu descripción:", defq: "¿Podés describir el proceso con más detalle?",
@@ -89,7 +89,7 @@ const I18N = {
     ex3t: "My boss decides by gut feel which suppliers to renegotiate, depending on how much he likes each one.",
     note1: "This is an indicative estimate based on what you write, not a diagnosis. Don't include sensitive or confidential company data; we don't store your data in AutomaScore: the text is sent to Anthropic's API only to generate the estimate. We only count how many evaluations are made, with no text or identifiers.",
     note2: 'AutomaScore is a tool by <a href="https://ai-q.fit">AI-Q</a>, AI automation solutions. <a href="{SOL}">See all solutions →</a>',
-    steps: ["Reading your description","Matching against our 11 catalog solutions","Scoring 6 criteria","Putting your report together"],
+    steps: ["Reading your description","Matching against our 21 catalog solutions","Scoring 6 criteria","Putting your report together"],
     thinking: "Analyzing", secs: "a few seconds",
     short: "Tell us a bit more so we can score it.", fail: "We couldn't score this case. Please try again.",
     need: "We need one more detail", yourdesc: "Your description:", defq: "Could you describe the process in more detail?",
@@ -132,7 +132,7 @@ const I18N = {
     ex3t: "Meu chefe decide no olhômetro quais fornecedores renegociar, conforme a simpatia por cada um.",
     note1: "É uma estimativa orientativa baseada no que você escrever, não um diagnóstico. Não inclua dados sensíveis ou confidenciais da sua empresa; não guardamos seus dados no AutomaScore: o texto é enviado à API da Anthropic apenas para gerar a estimativa. Apenas contamos quantas avaliações são feitas, sem texto nem identificadores.",
     note2: 'AutomaScore é uma ferramenta da <a href="https://ai-q.fit">AI-Q</a>, soluções de automação com IA. <a href="{SOL}">Ver todas as soluções →</a>',
-    steps: ["Lendo a sua descrição","Cruzando com as 11 soluções do catálogo","Pontuando 6 critérios","Montando o seu relatório"],
+    steps: ["Lendo a sua descrição","Cruzando com as 21 soluções do catálogo","Pontuando 6 critérios","Montando o seu relatório"],
     thinking: "Analisando", secs: "alguns segundos",
     short: "Conte um pouco mais para podermos avaliar.", fail: "Não conseguimos avaliar o caso. Tente novamente.",
     need: "Precisamos de mais um dado", yourdesc: "Sua descrição:", defq: "Você pode descrever o processo com mais detalhes?",
@@ -147,7 +147,7 @@ const I18N = {
     wa_send: "Enviar resultado pelo WhatsApp", wa_hi: "Olá, este é o meu resultado do AutomaScore:", wa_proc: "Meu processo", wa_sol: "Soluções sugeridas"
   }
 };
-// Nombres y áreas de las soluciones en EN/PT (en ES vienen del Worker). consorcios no tiene página en EN/PT.
+// Nombres y áreas de las soluciones en EN/PT (en ES vienen del Worker). reclutamiento no tiene página en EN/PT.
 const NM = {
   contratos:    {en:["Contract Operations Control","Operations & collections"], pt:["Controle Operacional de Contratos","Operações e cobrança"], pag:"estado-contratos"},
   retenciones:  {en:["Withholding Tax Reconciliation","Accounting & treasury"], pt:["Conciliação de Retenções","Contabilidade e tesouraria"], pag:"retenciones"},
@@ -159,7 +159,17 @@ const NM = {
   rrhh:         {en:["HR Automation","Human Resources"], pt:["Automação de RH","Recursos Humanos"], pag:"rrhh"},
   redes:        {en:["Daily Social Media Posting","Marketing & social media"], pt:["Postagem Diária em Redes","Marketing e redes sociais"], pag:"posteo-redes"},
   inmobiliaria: {en:["Real Estate · AI Assistant","Real estate (Argentina)"], pt:["Imobiliárias · Assistente IA","Imobiliárias (Argentina)"], pag:"inmobiliaria"},
-  consorcios:   {en:["Withholding Invoices (Condo Management)","Condo / HOA management"], pt:["Faturas com Retenção (Condomínios)","Administração de condomínios"], pag:null}
+  "reclutamiento":{en:["Recruitment Funnel","Human Resources"], pt:["Funil de Recrutamento","Recursos Humanos"], pag:null},
+  "cobranza":{en:["Overdue Invoice Collections","Finance & collections"], pt:["Cobrança de Faturas Vencidas","Finanças e cobrança"], pag:"cobranza"},
+  "cartola-asientos":{en:["Bank Statement to Journal Entries","Finance & accounting"], pt:["Extrato a Lançamentos Contábeis","Finanças e contabilidade"], pag:"cartola-asientos"},
+  "cuadratura-sii":{en:["SII Reconciliation and F29 Pre-close","Tax & monthly close"], pt:["Conciliação SII e Pré-fechamento F29","Impostos e fechamento mensal"], pag:"cuadratura-sii"},
+  "honorarios":{en:["Fee Receipts and Withholdings","Tax & withholdings"], pt:["Honorários e Retenções","Impostos e retenções"], pag:"honorarios"},
+  "gateway-proveedores":{en:["Supplier Gateway","Accounts payable & suppliers"], pt:["Gateway de Fornecedores","Contas a pagar e fornecedores"], pag:"gateway-proveedores"},
+  "alta-personal":{en:["Hiring Paperwork and Employee Files","Human Resources"], pt:["Admissão e Pastas de Funcionário","Recursos Humanos"], pag:"alta-personal"},
+  "finiquito":{en:["Contract Termination and Severance","Human Resources"], pt:["Rescisão de Contrato e Quitação","Recursos Humanos"], pag:"finiquito"},
+  "licencias-vacaciones":{en:["Leave and Vacation","Human Resources"], pt:["Licenças e Férias","Recursos Humanos"], pag:"licencias-vacaciones"},
+  "prenomina":{en:["Payroll Inputs, Pre-payroll and Previred","HR & payroll"], pt:["Novidades, Pré-folha e Previred","RH e folha de pagamento"], pag:"prenomina"},
+  "juridico-art":{en:["Law Firms · Deadlines and Claims","Law firms"], pt:["Escritórios Jurídicos · Prazos e Ações","Escritórios jurídicos"], pag:"juridico-art"}
 };
 const DICT = {es:"es-AR", en:"en-US", pt:"pt-BR"};
 
