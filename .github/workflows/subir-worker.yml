@@ -26,6 +26,8 @@ jobs:
         run: |
           [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Falta el secret CLOUDFLARE_API_TOKEN"; exit 1; }
           CLOUDFLARE_API_TOKEN=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')
+          # Forma del token, sin mostrarlo, para distinguir un error de copiado
+          echo "Largo: ${#CLOUDFLARE_API_TOKEN}. Prefijo: $(printf '%s' "$CLOUDFLARE_API_TOKEN" | grep -oE '^cf[a-z]{0,3}_' || echo ninguno). Caracteres raros: $(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d 'A-Za-z0-9_-' | wc -c)"
           for u in user "accounts/$CLOUDFLARE_ACCOUNT_ID"; do
             echo "Token ($u): $(curl -sS "https://api.cloudflare.com/client/v4/$u/tokens/verify" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq -c '{success,estado:.result.status,errors}')"
           done
