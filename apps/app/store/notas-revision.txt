@@ -1,4 +1,4 @@
-1. SCREEN RECORDING: attached to this submission in App Review Information, recorded on a physical iPhone.
+1. SCREEN RECORDING: we have a recording made on a physical iPhone and will send it right away if you need it. It is not attached to this submission.
 
 2. PURPOSE AND AUDIENCE: AutomaScore helps office workers, small business owners and managers understand which parts of their work could be automated. The user describes a tedious process in their own words, and the app returns a score from 0 to 100 with an explanation, six criteria (repetitiveness, clear rules, digital data, integrability, impact and risk), similar existing automations and an outline of how it could be automated. The value is a quick, free first estimate before spending time or money.
 
