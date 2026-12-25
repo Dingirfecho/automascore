@@ -1,1 +1,20 @@
-No account is needed. Open the app, tap one of the sample chips (for example "Bank statements") and then "Score it". The first time, the app asks for permission to send the text to Anthropic's Claude API through our own server; tap to agree and the score appears in a few seconds. Permission can be withdrawn in the About tab. The microphone is used only when the user taps "Dictate". "Send result on WhatsApp" opens WhatsApp with a prefilled message; the user decides whether to send it. "Book a call" and "Request a quote" are optional contact links for consulting services provided outside the app; nothing is sold in the app.
+1. SCREEN RECORDING: attached to this submission in App Review Information, recorded on a physical iPhone.
+
+2. PURPOSE AND AUDIENCE: AutomaScore helps office workers, small business owners and managers understand which parts of their work could be automated. The user describes a tedious process in their own words, and the app returns a score from 0 to 100 with an explanation, six criteria (repetitiveness, clear rules, digital data, integrability, impact and risk), similar existing automations and an outline of how it could be automated. The value is a quick, free first estimate before spending time or money.
+
+3. HOW TO USE IT: No account, login or sample files are needed.
+- Open the app and tap one of the sample chips (for example "Bank statements"), or type or dictate a process.
+- Tap "Score it". The first time, the app asks for permission to send the text to Anthropic's Claude; tap to agree. The score appears in a few seconds.
+- Optional: open "Do you use SAP?" to add a version and modules for a more precise answer.
+- The History tab keeps past results on the device only; each one can be reopened or deleted.
+- The About tab has the privacy policy, and permission to send text can be withdrawn there.
+- "Send result on WhatsApp" opens WhatsApp with a prefilled message; the user decides whether to send it. "Share" opens the iOS share sheet. "Report a problem" opens an email about an AI result.
+- The microphone and speech recognition are used only after tapping "Dictate".
+
+4. EXTERNAL SERVICES: Our own server on Cloudflare Workers (api.automascore.com) receives the text and sends it to Anthropic's API (Claude model), which produces the result. Speech recognition is Apple's. There is no login provider, payment processor, advertising or tracking SDK. AutomaScore does not store the text or the result; it only counts evaluations anonymously (language, country, score level).
+
+5. REGIONAL DIFFERENCES: None. The app works the same in every region. The interface is available in English, Spanish, Portuguese, French, Greek and Hindi. The app is not offered in mainland China.
+
+6. REGULATED INDUSTRY OR PROTECTED MATERIAL: The app is not in a regulated industry and gives no medical, legal or financial advice. The result is shown as an indicative, AI-generated estimate. The solutions mentioned are our own (AI-Q). SAP is named only so that users can say which software they already use; there is no affiliation.
+
+7. PURCHASES: The app is free, with no in-app purchases, subscriptions or paid content. "Book a call" and "Request a quote" are optional contact links for consulting services provided outside the app.

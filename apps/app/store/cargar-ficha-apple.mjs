@@ -47,7 +47,17 @@ console.log(`App: ${app.attributes.name}`);
 
 const [current] = await api('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=1`);
 if (!current) throw new Error('La app no tiene ninguna versión de iOS.');
-if (current.attributes.appStoreState !== 'PREPARE_FOR_SUBMISSION') throw new Error(`La versión está en ${current.attributes.appStoreState}: no se toca.`);
+console.log(`Estado: ${current.attributes.appStoreState}`);
+async function notasRevision() {
+  const old = await api('GET', `/v1/appStoreVersions/${current.id}/appStoreReviewDetail`);
+  await api('PATCH', `/v1/appStoreReviewDetails/${old.id}`, { type: 'appStoreReviewDetails', id: old.id, attributes: { notes: notas, demoAccountRequired: false } });
+  const files = await api('GET', `/v1/appStoreReviewDetails/${old.id}/appStoreReviewAttachments`);
+  return `cargadas. Adjuntos: ${files.map((f) => `${f.attributes.fileName} (${f.attributes.assetDeliveryState?.state})`).join(', ') || 'ninguno'}`;
+}
+if (current.attributes.appStoreState !== 'PREPARE_FOR_SUBMISSION') {
+  console.log(`Notas para la revisión: ${await notasRevision()}. Lo demás no se toca en este estado.`);
+  process.exit(0);
+}
 await api('PATCH', `/v1/appStoreVersions/${current.id}`, { type: 'appStoreVersions', id: current.id, attributes: { versionString: version, copyright: '2026 AI-Q Consultores SAS' } });
 
 const infos = await api('GET', `/v1/apps/${app.id}/appInfos`);
@@ -106,13 +116,7 @@ await step('Países', async () => {
   return `${all.length - SIN.length} de ${all.length}, sin China`;
 });
 
-await step('Notas para la revisión', async () => {
-  const old = await api('GET', `/v1/appStoreVersions/${current.id}/appStoreReviewDetail`).catch(() => null);
-  const attributes = { notes: notas, demoAccountRequired: false };
-  if (old) await api('PATCH', `/v1/appStoreReviewDetails/${old.id}`, { type: 'appStoreReviewDetails', id: old.id, attributes });
-  else await api('POST', '/v1/appStoreReviewDetails', { type: 'appStoreReviewDetails', attributes, relationships: { appStoreVersion: link('appStoreVersions', current.id) } });
-  return 'cargadas';
-});
+await step('Notas para la revisión', notasRevision);
 
 const names = await api('GET', `/v1/appInfos/${info.id}/appInfoLocalizations?limit=50`);
 for (const [locale, l] of Object.entries(LOCALES)) {
