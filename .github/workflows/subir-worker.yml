@@ -22,8 +22,13 @@ jobs:
         working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: f37cc279b81242c8ea0ddf1c3170db99 # la cuenta que tiene automascore.com
         run: |
           [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Falta el secret CLOUDFLARE_API_TOKEN"; exit 1; }
+          CLOUDFLARE_API_TOKEN=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')
+          for u in user "accounts/$CLOUDFLARE_ACCOUNT_ID"; do
+            echo "Token ($u): $(curl -sS "https://api.cloudflare.com/client/v4/$u/tokens/verify" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq -c '{success,estado:.result.status,errors}')"
+          done
           npx --yes wrangler@4 deploy --config wrangler.toml
       - name: Probar una evaluación desde la web y desde las dos apps
         run: |
