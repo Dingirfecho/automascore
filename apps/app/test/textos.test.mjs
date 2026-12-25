@@ -35,6 +35,18 @@ test('las soluciones del catálogo tienen nombre en todos los idiomas', () => {
     for (const l of IDIOMAS.slice(1)) assert.equal(NM[c.id]?.[l]?.length, 2, `${c.id} ${l}`);
 });
 
+test('el Worker nombra las soluciones igual que la web y la app', () => {
+  for (const [id, n] of Object.entries(JSON.parse(leer('../../../worker/nombres.json')))) {
+    assert.equal(n.pag ?? null, NM[id].pag, id);
+    for (const l of IDIOMAS.slice(1)) assert.deepEqual([...NM[id][l]], n[l], `${id} ${l}`);
+  }
+});
+
+test('el informe anuncia la cantidad real de soluciones del catálogo', () => {
+  const total = JSON.parse(leer('../../../worker/catalogo.json')).length;
+  for (const l of IDIOMAS) assert.match(I18N[l].steps[1], new RegExp(`\\b${total}\\b`), l);
+});
+
 test('el dictado reconoce opciones SAP en los idiomas nuevos', () => {
   const tilda = txt => [...SAP_VER, ...SAP_MOD].filter(o => o.re?.test(txt)).map(o => o.k);
   assert.deepEqual(tilda('nous avons les achats et la qualité'), ['MM', 'QM']);
