@@ -20,6 +20,7 @@
   .hero p{max-width:60ch;color:var(--aq-ink2);font-size:15px;margin:0}
   .brand-by{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--aq-ink3);margin-left:10px;align-self:flex-end;padding-bottom:3px}
   .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .hero .tienda{margin-top:18px}
   .panel{margin-bottom:var(--aq-space-5)}
   .panel .textarea{min-height:150px;resize:vertical;line-height:1.55}
   .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
@@ -127,6 +128,7 @@
     <h1 class="display" data-i18n="h1"></h1>
     <p data-i18n="hero"></p>
     <div class="badges"><span class="label-tag accent" data-i18n="free"></span><span class="label-tag" data-i18n="nodata"></span></div>
+    <p class="tienda"><a class="btn" href="https://play.google.com/store/apps/details?id=com.automascore.app" target="_blank" rel="noopener" data-i18n="play">Disponible en Google Play</a></p>
   </section>
 
   <section class="panel" id="p1">
@@ -170,7 +172,15 @@
   </div>
 </main>
 
-<script>window.AS_CFG = {brand: "aiq"};</script>
+<script>
+window.AS_CFG = {brand: "aiq"};
+// Textos solo de esta página: las apps comparten app.js y no deben nombrar la otra tienda.
+window.AS_EXTRA = {i18n: {
+  es: {play: "Disponible en Google Play"},
+  en: {play: "Get it on Google Play"},
+  pt: {play: "Disponível no Google Play"}
+}};
+</script>
 <script src="/app.js"></script>
 </body>
 </html>
